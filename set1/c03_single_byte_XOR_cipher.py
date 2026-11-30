@@ -1,4 +1,4 @@
-from utils import single_char_decrypt
+from utils import single_char_decrypt, score_eng
 
 if __name__ == "__main__":
     c = "1b37373331363f78151b7f2b783431333d78397828372d363c78373e783a393b3736"
@@ -27,5 +27,26 @@ if __name__ == "__main__":
     '''
 
     print(single_char_decrypt(c, k0))
+
+    best_score = 0.0
+    best_key = None
+    best_text = b""
+    for i in range(128):
+        key = format(i, "x")
+        score = 0.0
+
+        line = single_char_decrypt(c, key)
+        if (line == None):
+            continue
+        score = score + score_eng(line)
+
+        if score > best_score:
+            best_score = score
+            best_key = key
+            best_plaintext = line
+        
+    print(best_score)
+    print(best_key)
+    print(best_plaintext)
 
 

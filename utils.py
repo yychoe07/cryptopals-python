@@ -58,7 +58,7 @@ def fixed_xor(bytes1: bytes, bytes2: bytes) -> bytes:
     return bytes(a^b for a, b in zip(bytes1, bytes2))
 
 #single character xor decrypt
-def single_char_decrypt(c: str, k0: str) -> str:
+def single_char_decrypt(c: str, k0: str) -> bytes:
     ka = []
     for i in range(0, len(c), 2):
         ka.append(k0)
@@ -67,4 +67,26 @@ def single_char_decrypt(c: str, k0: str) -> str:
     cb = hex_to_bytes(c)
     kb = hex_to_bytes(k)
     m = fixed_xor(cb, kb)
-    return str(m)
+    return m
+
+
+#score english
+#englishh freq table
+
+ENG_FREQ = {
+    ' ': 13.0, 'e': 12.7, 't': 9.1, 'a': 8.2, 'o': 7.5, 'i': 7.0,
+    'n': 6.7,  's': 6.3,  'h': 6.1, 'r': 6.0, 'd': 4.3, 'l': 4.0,
+    'c': 2.8,  'u': 2.8,  'm': 2.4, 'w': 2.4, 'f': 2.2, 'g': 2.0,
+    'y': 2.0,  'p': 1.9,  'b': 1.5, 'v': 1.0, 'k': 0.8, 'j': 0.15,
+    'x': 0.15, 'q': 0.10, 'z': 0.07,
+}
+
+def score_eng(line: bytes) -> float:
+    score = 0.0
+    for byte in line:
+        if (byte < 32 and byte!= 10) or byte > 126:
+            score -= 20.0
+        else:
+            b = chr(byte).lower()
+            score = score + ENG_FREQ.get(b, 0)
+    return score
