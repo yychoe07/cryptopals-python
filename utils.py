@@ -90,3 +90,7 @@ def score_eng(line: bytes) -> float:
             b = chr(byte).lower()
             score = score + ENG_FREQ.get(b, 0)
     return score
+
+#repeated key xor encoding
+def repeated_encrypt(m: str, k: str) -> bytes:
+    return None
