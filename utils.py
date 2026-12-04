@@ -92,5 +92,14 @@ def score_eng(line: bytes) -> float:
     return score
 
 #repeated key xor encoding
-def repeated_encrypt(m: str, k: str) -> bytes:
-    return None
+def repeated_encrypt(m: str, k: str) -> str:
+    mb = m.encode()
+    kb = k.encode()
+    c = []
+    i = 0
+    l = len(kb)
+    for a in range(len(mb)):
+        c.append(fixed_xor(mb[a:a+1], kb[i%l:i%l+1]))
+        i += 1
+    cipher = b"".join(c).hex()
+    return cipher
