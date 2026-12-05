@@ -1,4 +1,5 @@
 from utils import hamming
+import base64
 
 if __name__ == "__main__":
     test1 = "this is a test"
@@ -7,5 +8,22 @@ if __name__ == "__main__":
     print(hamming(test1.encode(), test2.encode()))
 
     f = open("set1/6.txt", "r")
+    bf = base64.b64decode(f.read())
 
     KEYSIZE = None
+    H_DIST = float("inf")
+
+    for i in range(2, 40):
+        s1 = bf[0: i+1]
+        s2 = bf[i+1 : 2*i+2]
+        h_dist = hamming(s1, s2)/i
+        if H_DIST == None:
+            H_DIST = h_dist
+        elif (h_dist < H_DIST):
+            KEYSIZE = i
+            H_DIST = h_dist
+
+    print(KEYSIZE, H_DIST)
+
+    #Keysize 4
+
