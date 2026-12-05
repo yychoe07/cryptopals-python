@@ -103,3 +103,12 @@ def repeated_encrypt(m: str, k: str) -> str:
         i += 1
     cipher = b"".join(c).hex()
     return cipher
+
+#hamming distance/edit distance function
+def hamming(b1: str, b2: str) -> int:
+    dist = 0
+
+    for a, b in zip(b1, b2):
+        dist += (a^b).bit_count()
+
+    return dist
