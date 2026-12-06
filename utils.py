@@ -102,14 +102,12 @@ def score_eng(line: bytes) -> float:
     return score
 
 #repeated key xor encoding
-def repeated_encrypt(m: str, k: str) -> str:
-    mb = m.encode()
-    kb = k.encode()
+def repeated_encrypt(m: bytes, k: bytes) -> bytes:
     c = []
     i = 0
-    l = len(kb)
-    for a in range(len(mb)):
-        c.append(fixed_xor(mb[a:a+1], kb[i%l:i%l+1]))
+    l = len(k)
+    for a in range(len(m)):
+        c.append(fixed_xor(m[a:a+1], k[i%l:i%l+1]))
         i += 1
     cipher = b"".join(c).hex()
     return cipher
@@ -125,7 +123,7 @@ def hamming(b1: str, b2: str) -> int:
 
 
 #best single char xor
-def find_char_xor(block: bytes) -> str:
+def find_char_xor(block: bytes) -> bytes:
     best_score = float("-inf")
     best_key = None
     best_plaintext = b""

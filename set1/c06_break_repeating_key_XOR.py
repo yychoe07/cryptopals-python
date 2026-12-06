@@ -13,7 +13,7 @@ if __name__ == "__main__":
     KEYSIZE = None
     H_DIST = float("inf")
 
-    for i in range(2, 40):
+    for i in range(2, 256):
         s1 = bf[0: i+1]
         s2 = bf[i+1 : 2*i+2]
         h_dist = hamming(s1, s2)/i
@@ -31,7 +31,7 @@ if __name__ == "__main__":
     k_blocks = []
 
     for i in range(0, len(bf), KEYSIZE):
-        k_blocks.append(bf[i: i+KEYSIZE+1])
+        k_blocks.append(bf[i: i+KEYSIZE])
 
     #transpose
 
@@ -50,4 +50,5 @@ if __name__ == "__main__":
 
     print(key)
 
+    
 
