@@ -141,5 +141,4 @@ def find_char_xor(block: bytes) -> bytes:
             best_key = key
             best_plaintext = m
 
-    print(best_plaintext)
     return best_key

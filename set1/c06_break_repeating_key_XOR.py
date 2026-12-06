@@ -1,4 +1,4 @@
-from utils import hamming, find_char_xor
+from utils import hamming, find_char_xor, repeated_encrypt
 import base64
 
 if __name__ == "__main__":
@@ -11,6 +11,7 @@ if __name__ == "__main__":
     bf = base64.b64decode(f.read())
 
     KEYSIZE = None
+    keys = [None, None, None]
     H_DIST = float("inf")
 
     for i in range(2, 256):
@@ -43,12 +44,19 @@ if __name__ == "__main__":
             t.append(block[i:i+1])
         t_blocks.append(b"".join(t))
 
-    key = []
+    keya = []
 
     for t in t_blocks:
-        key.append(find_char_xor(t))
+        keya.append(find_char_xor(t))
 
-    print(key)
+    print(keya)
 
-    
+    key = "".join(keya).encode()
+
+
+    m = repeated_encrypt(bf, key)
+
+    print(m)
+
+
 
