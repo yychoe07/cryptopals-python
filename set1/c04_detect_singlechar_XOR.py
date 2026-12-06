@@ -1,4 +1,6 @@
 from utils import single_char_decrypt, score_eng
+
+
 if __name__ == "__main__":
     f = open("set1/file4.txt", "r")
     lines = f.read().splitlines()

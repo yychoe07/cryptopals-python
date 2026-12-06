@@ -113,3 +113,24 @@ def hamming(b1: str, b2: str) -> int:
 
     return dist
 
+
+#best single char xor
+def find_char_xor(block: bytes) -> str:
+    best_score = float("-inf")
+    best_key = None
+    best_plaintext = b""
+
+    for i in range(256):
+        key = format(i, "02x")
+        score = 0.0
+        m = single_char_decrypt(block, key)
+        if m == None:
+            continue
+        score = score_eng(m)
+        if score > best_score:
+            best_score = score
+            best_key = key
+            best_plaintext = m
+
+    print(best_plaintext)
+    return best_key
