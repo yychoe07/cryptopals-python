@@ -134,7 +134,7 @@ def find_char_xor(block: bytes) -> str:
         key = format(i, "02x")
         keyb = hex_to_bytes(key)
         score = 0.0
-        m = single_char_decrypt()
+        m = single_char_decrypt(block, keyb)
         if m == None:
             continue
         score = score_eng(m)
