@@ -1,4 +1,4 @@
-from utils import single_char_decrypt, score_eng
+from utils import single_char_decrypt_str, score_eng
 
 
 if __name__ == "__main__":
@@ -13,7 +13,7 @@ if __name__ == "__main__":
         for i in range(256):
             key = format(i, "02x")
             score = 0.0
-            m = single_char_decrypt(line, key)
+            m = single_char_decrypt_str(line, key)
             if m == None:
                 continue
             score = score_eng(m)

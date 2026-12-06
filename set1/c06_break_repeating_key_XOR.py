@@ -1,4 +1,4 @@
-from utils import hamming
+from utils import hamming, find_char_xor
 import base64
 
 if __name__ == "__main__":
@@ -43,6 +43,11 @@ if __name__ == "__main__":
             t.append(block[i:i+1])
         t_blocks.append(b"".join(t))
 
-    print(t_blocks)
+    key = []
+
+    for t in t_blocks:
+        key.append(find_char_xor(t))
+
+    print(key)
 
 

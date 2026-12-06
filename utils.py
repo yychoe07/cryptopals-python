@@ -58,7 +58,8 @@ def fixed_xor(bytes1: bytes, bytes2: bytes) -> bytes:
     return bytes(a^b for a, b in zip(bytes1, bytes2))
 
 #single character xor decrypt
-def single_char_decrypt(c: str, k0: str) -> bytes:
+
+def single_char_decrypt_str(c: str, k0: str) -> bytes:
     ka = []
     for i in range(0, len(c), 2):
         ka.append(k0)
@@ -67,6 +68,15 @@ def single_char_decrypt(c: str, k0: str) -> bytes:
     cb = hex_to_bytes(c)
     kb = hex_to_bytes(k)
     m = fixed_xor(cb, kb)
+    return m
+
+def single_char_decrypt(c: bytes, k0 : bytes) -> bytes:
+    ka = []
+    for i in range(0, len(c)):
+        ka.append(k0)
+    k = b"".join(ka)
+    
+    m = fixed_xor(c, k)
     return m
 
 
@@ -122,8 +132,9 @@ def find_char_xor(block: bytes) -> str:
 
     for i in range(256):
         key = format(i, "02x")
+        keyb = hex_to_bytes(key)
         score = 0.0
-        m = single_char_decrypt(block, key)
+        m = single_char_decrypt()
         if m == None:
             continue
         score = score_eng(m)

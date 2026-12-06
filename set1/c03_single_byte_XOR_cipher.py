@@ -1,4 +1,4 @@
-from utils import single_char_decrypt, score_eng
+from utils import single_char_decrypt, score_eng, hex_to_bytes
 
 if __name__ == "__main__":
     c = "1b37373331363f78151b7f2b783431333d78397828372d363c78373e783a393b3736"
@@ -25,17 +25,20 @@ if __name__ == "__main__":
         b0 = b'\x58'
         print(c0 + " " + fixed_xor(c0b, b0).hex())
     '''
+    cb = hex_to_bytes(c)
+    kb = hex_to_bytes(k0)
 
-    print(single_char_decrypt(c, k0))
+    print(single_char_decrypt(cb, kb))
 
     best_score = 0.0
     best_key = None
     best_text = b""
     for i in range(128):
         key = format(i, "x")
+        keyb = hex_to_bytes(key)
         score = 0.0
 
-        line = single_char_decrypt(c, key)
+        line = single_char_decrypt(cb, keyb)
         if (line == None):
             continue
         score = score + score_eng(line)
@@ -43,10 +46,10 @@ if __name__ == "__main__":
         if score > best_score:
             best_score = score
             best_key = key
-            best_plaintext = line
+            best_text = line
         
     print(best_score)
     print(best_key)
-    print(best_plaintext)
+    print(best_text)
 
 
