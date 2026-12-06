@@ -27,3 +27,11 @@ if __name__ == "__main__":
 
     #Keysize 4
 
+    #break into blocks
+    k_blocks = []
+
+    for i in range(0, len(bf), KEYSIZE):
+        k_blocks.append(bf[i: i+KEYSIZE+1])
+
+    print(k_blocks)
+

@@ -112,3 +112,4 @@ def hamming(b1: str, b2: str) -> int:
         dist += (a^b).bit_count()
 
     return dist
+
