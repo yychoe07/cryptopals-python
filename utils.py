@@ -109,7 +109,7 @@ def repeated_encrypt(m: bytes, k: bytes) -> bytes:
     for a in range(len(m)):
         c.append(fixed_xor(m[a:a+1], k[i%l:i%l+1]))
         i += 1
-    cipher = b"".join(c).hex()
+    cipher = b"".join(c)
     return cipher
 
 #hamming distance/edit distance function
@@ -126,7 +126,6 @@ def hamming(b1: str, b2: str) -> int:
 def find_char_xor(block: bytes) -> bytes:
     best_score = float("-inf")
     best_key = None
-    best_plaintext = b""
 
     for i in range(256):
         key = format(i, "02x")
@@ -138,7 +137,6 @@ def find_char_xor(block: bytes) -> bytes:
         score = score_eng(m)
         if score > best_score:
             best_score = score
-            best_key = key
-            best_plaintext = m
+            best_key = keyb
 
     return best_key

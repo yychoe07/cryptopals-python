@@ -11,22 +11,29 @@ if __name__ == "__main__":
     bf = base64.b64decode(f.read())
 
     KEYSIZE = None
-    keys = [None, None, None]
+    keys = []
     H_DIST = float("inf")
 
-    for i in range(2, 256):
-        s1 = bf[0: i+1]
-        s2 = bf[i+1 : 2*i+2]
-        h_dist = hamming(s1, s2)/i
-        if H_DIST == None:
-            H_DIST = h_dist
-        elif (h_dist < H_DIST):
-            KEYSIZE = i
-            H_DIST = h_dist
+    for i in range(2, 40):
+        s1 = bf[0: i]
+        s2 = bf[i : 2*i]
+        s3 = bf[2*i : 3*i]
+        s4 = bf[3*i : 4*i]
 
-    print(KEYSIZE, H_DIST)
+        d1 = hamming(s1, s2)/i
+        d2 = hamming(s3, s4)/i
+        d3 = hamming(s1, s3)/i
+        d4 = hamming(s1, s4)/i
+        d5 = hamming(s2, s3)/i
+        d6 = hamming(s2, s4)/i
+        h_dist = (d1+d2+d3+d4+d5+d6)/6
 
-    #Keysize 4
+        keys.append((h_dist, i))
+
+    skeys = dict(sorted(keys)[:3])
+
+    #Keysize 29
+    KEYSIZE = 29
 
     #break into blocks
     k_blocks = []
@@ -49,13 +56,13 @@ if __name__ == "__main__":
     for t in t_blocks:
         keya.append(find_char_xor(t))
 
-    print(keya)
 
-    key = "".join(keya).encode()
+    key = b"".join(keya)
 
 
     m = repeated_encrypt(bf, key)
 
+    print(key)
     print(m)
 
 
