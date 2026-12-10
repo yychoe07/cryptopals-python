@@ -2,7 +2,7 @@ from utils import single_char_decrypt, score_eng, hex_to_bytes
 
 
 if __name__ == "__main__":
-    f = open("set1/file4.txt", "r")
+    f = open("set1/4.txt", "r")
     lines = f.read().splitlines()
 
     best_score = float("-inf")
