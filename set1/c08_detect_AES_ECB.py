@@ -1,9 +1,14 @@
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-from utils import hex_to_bytes
+from utils import hex_to_bytes, fixed_xor
 
 if __name__ == "__main__":
     f = open("set1/8.txt", "r")
-    hf = hex_to_bytes(f.read())
+    lines = f.read().splitlines()
+
+
+    for line in lines:
+        print("------")
+        print(hex_to_bytes(line))
 
     key = b"YELLOW SUBMARINE"
     found_ECB = None
@@ -11,12 +16,22 @@ if __name__ == "__main__":
     cipher = Cipher(algorithms.AES128(key), modes.ECB())
     decryptor = cipher.decryptor()
 
-    for i in range(len(hf), 16):
-        c = hf[i:i+16]
-        m1 = str(decryptor.update(c) + decryptor.finalize())
-        m2 = str(decryptor.update(c) + decryptor.finalize())
+    repeats = {}
 
-        if (m1 == m2):
-            found_ECB = c
+    for line in lines:
+        bline = hex_to_bytes(line)
+        seen = {}
+        for i in range(0, len(line), 16):
+            block = line[i: i+16]
+            seen[block] = seen.get(block, 0) + 1
+        seennum = sorted(list(seen.values()))
+        num = seennum[-1]
+        repeats[bline] = num
 
-    print(found_ECB)
+    repeats_sorted = dict(sorted(repeats.items(), key=lambda item: item[1], reverse=True))
+
+    pair = next(iter(repeats.items()))
+    print(pair)
+
+
+    
