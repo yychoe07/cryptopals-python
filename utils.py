@@ -140,3 +140,8 @@ def find_char_xor(block: bytes) -> bytes:
             best_key = keyb
 
     return best_key
+
+#score repeated blocks 
+def score_ecb(line: bytes, bsize: int) -> int:
+    blocks = [line[i:i+bsize] for i in range(0, len(line), bsize)]
+    return (len(blocks) - len(set(blocks)))
